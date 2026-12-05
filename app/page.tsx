@@ -5,564 +5,796 @@ import {
   Pill,
   FileText,
   Activity,
-  Brain,
   Baby,
-  Camera,
-  TrendingUp,
-  Shield,
-  Smartphone,
-  ArrowRight,
-  Check,
+  BookOpen,
+  Utensils,
+  Dumbbell,
+  Upload,
+  ScanLine,
   Sparkles,
-  ChevronDown
+  Home as HomeIcon,
+  Clock,
+  User,
+  Droplet,
+  Scale,
+  ArrowRight,
+  Plus,
+  Minus,
 } from 'lucide-react';
 import FeatureCard from '@/components/FeatureCard';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import heroAtmosphereBg from '@/src/assets/images/hero_atmosphere_bg_1796460166118.jpg';
+
+type PreviewTab = 'dashboard' | 'library' | 'wellness';
+
+const features = [
+  {
+    index: '01',
+    icon: Activity,
+    title: 'Vitals Tracking',
+    description:
+      'Log heart rate, blood pressure, blood sugar, weight, temperature, and oxygen saturation in one daily view.',
+  },
+  {
+    index: '02',
+    icon: Pill,
+    title: 'Medication Manager',
+    description:
+      'Scan prescriptions with AI to extract dosages automatically, schedule reminders, and track adherence.',
+  },
+  {
+    index: '03',
+    icon: FileText,
+    title: 'AI Lab & Radiology Reports',
+    description:
+      'Upload pathology PDFs and radiology scans for plain-language explanations and longitudinal comparisons.',
+  },
+  {
+    index: '04',
+    icon: BookOpen,
+    title: 'Health Library',
+    description:
+      'Browse the test directory and compare lab panels side by side—purpose, biomarkers detected, and normal ranges.',
+  },
+  {
+    index: '05',
+    icon: Utensils,
+    title: 'Nutrition & Food Scan',
+    description:
+      'Photograph meals for quick calorie and macronutrient estimates alongside your daily nutrition log.',
+  },
+  {
+    index: '06',
+    icon: Dumbbell,
+    title: 'FitCalc & Sleep Tracking',
+    description:
+      'Monitor recovery score, heart health metrics, sleep duration, and daily fitness calculators in one place.',
+  },
+  {
+    index: '07',
+    icon: Baby,
+    title: 'Pregnancy & Child Care',
+    description:
+      'Follow pregnancy week by week and record child growth metrics, vaccinations, and developmental milestones.',
+  },
+  {
+    index: '08',
+    icon: Heart,
+    title: '30-Day Guided Wellness',
+    description:
+      'Structured daily checklists and morning routines for skin, hair, liver, kidney, gut, bone, and dental care.',
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'Create your private profile',
+    description:
+      'Sign in with email or phone to set up your baseline vitals, lifestyle preferences, and reminder schedule.',
+  },
+  {
+    number: '02',
+    title: 'Log vitals and scan records',
+    description:
+      'Record daily readings, upload lab PDFs, photograph prescriptions, and follow structured wellness routines.',
+  },
+  {
+    number: '03',
+    title: 'Review clear AI summaries',
+    description:
+      'Read plain-language explanations, compare lab tests in the Health Library, and export PDF reports anytime.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Is Pi Health free to use?',
+    answer:
+      'Yes. Pi Health is designed to be free to use, with core features including vitals tracking, medication management, AI report analysis, Health Library, and guided wellness programs available at no cost.',
+  },
+  {
+    question: 'How secure is my health data?',
+    answer:
+      'Your health data is stored on Firebase Cloud with enterprise-grade encryption. Only you can access your records, and we never sell your information to third parties.',
+  },
+  {
+    question: 'Can I export my health data?',
+    answer:
+      'Yes. You can export your health reports as PDF files directly from the app. For complete data export requests, contact us at narisnarender@gmail.com.',
+  },
+  {
+    question: 'Is the AI analysis a substitute for a doctor?',
+    answer:
+      'No. Our AI uses Google Gemini to provide health insights for informational purposes only. It is not a medical device or a substitute for professional medical advice. Always consult a qualified healthcare provider for medical decisions.',
+  },
+  {
+    question: 'When and where will Pi Health be available?',
+    answer:
+      'Pi Health is currently in development and will be available on Android soon, with iOS support planned for future releases.',
+  },
+];
+
+const appVitals = [
+  { label: 'Heart Rate', value: '72', unit: 'bpm', icon: Activity, iconColor: 'text-[#22A06B]' },
+  { label: 'BP', value: '120/80', unit: 'mmHg', icon: Heart, iconColor: 'text-[#22A06B]' },
+  { label: 'Sugar', value: '100', unit: 'mg/dL', icon: Droplet, iconColor: 'text-[#D9820B]' },
+  { label: 'Weight', value: '70.0', unit: 'kg', icon: Scale, iconColor: 'text-[#EF805E]' },
+];
+
+const appModules = [
+  { label: 'Vitals', icon: Activity },
+  { label: 'Upload', icon: Upload },
+  { label: 'Symptoms', icon: Heart },
+  { label: 'Reports', icon: FileText },
+  { label: 'Radiology', icon: ScanLine },
+  { label: 'AI Report', icon: Sparkles },
+  { label: 'Nutrition', icon: Utensils },
+  { label: 'Medication', icon: Pill },
+];
 
 export default function Home() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [imageLoaded, setImageLoaded] = useState(false);
-
-  const features = [
-    {
-      icon: Activity,
-      title: "Vitals Tracking",
-      description: "Monitor blood pressure, heart rate, blood sugar, temperature, oxygen saturation, and weight with intelligent tracking."
-    },
-    {
-      icon: Pill,
-      title: "Smart Medication Manager",
-      description: "Scan prescriptions with AI to extract medications automatically. Get reminders and track adherence."
-    },
-    {
-      icon: FileText,
-      title: "Lab Report Analysis",
-      description: "Upload lab reports and get AI-powered simplified explanations in easy-to-understand language."
-    },
-    {
-      icon: Camera,
-      title: "Food Recognition",
-      description: "Take photos of meals to get instant nutrition analysis with calorie and macro tracking powered by AI."
-    },
-    {
-      icon: Baby,
-      title: "Pregnancy & Child Care",
-      description: "Track pregnancy week-by-week, monitor child growth, vaccinations, and developmental milestones."
-    },
-    {
-      icon: TrendingUp,
-      title: "Health Insights",
-      description: "Compare reports over time, predict nutrient deficiencies, and get personalized wellness recommendations."
-    },
-    {
-      icon: Brain,
-      title: "AI-Powered Analysis",
-      description: "Google Gemini AI analyzes your health data to provide actionable insights and friendly explanations."
-    },
-    {
-      icon: Heart,
-      title: "Wellness Programs",
-      description: "30-day guided programs for liver, kidney, skin, hair, gut health, bone, dental care, and fitness."
-    },
-  ];
-
-  const faqs = [
-    {
-      question: "Is Pi Health free to use?",
-      answer: "Yes! Pi Health is completely free to download and use. All core features including vitals tracking, medication management, AI analysis, and wellness programs are available at no cost."
-    },
-    {
-      question: "How secure is my health data?",
-      answer: "Your health data is stored securely on Firebase Cloud with enterprise-grade encryption. Only you can access your data. We never sell your information to third parties."
-    },
-    {
-      question: "Can I export my health data?",
-      answer: "Yes! You can export your health reports as PDF files directly from the app. For complete data export requests, contact us."
-    },
-    {
-      question: "Is the AI analysis accurate?",
-      answer: "Our AI uses Google Gemini to provide health insights, but it's for informational purposes only and not a substitute for professional medical advice. Always consult a healthcare provider for medical decisions."
-    },
-    {
-      question: "Which platforms does Pi Health support?",
-      answer: "Currently, Pi Health is available for Android devices via Google Play Store. iOS support is planned for future releases."
-    }
-  ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 }
-    }
-  };
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activePreview, setActivePreview] = useState<PreviewTab>('dashboard');
 
   return (
-    <div className="bg-background overflow-hidden">
-      {/* Hero Section - Fully Responsive */}
-      <section className="relative min-h-screen flex items-center py-12 sm:py-16 md:py-20 lg:py-0">
-        {/* Animated Background Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-white to-primary/5" />
+    <div className="bg-[var(--color-background)] text-[var(--color-ink)]">
+      {/* Hero Section with Minimalist Atmospheric Backdrop */}
+      <section className="relative overflow-hidden border-b border-[var(--color-border)]">
+        {/* Background Layer: Bespoke Architectural Light + Warm Porcelain Scrim + Subtle Hairline Grid */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          <Image
+            src={heroAtmosphereBg}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FBF9F6]/70 via-[#FBF9F6]/78 to-[#FBF9F6]" />
+          <div className="absolute inset-0 bg-architectural-grid mask-radial-fade" />
+        </div>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-20 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 xl:gap-20 items-center max-w-7xl mx-auto">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="text-center lg:text-left"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full mb-4 sm:mb-5 md:mb-6 backdrop-blur-sm"
-                style={{ backgroundColor: 'var(--color-primary)', opacity: 0.1 }}
-              >
-                <Sparkles size={16} className="sm:w-[18px] sm:h-[18px]" style={{ color: 'var(--color-primary)' }} />
-                <span className="text-xs sm:text-sm font-semibold" style={{ color: 'var(--color-primary)' }}>
-                  AI-Powered Health Companion
-                </span>
-              </motion.div>
+        <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left Column: Minimalist Editorial Proposition */}
+            <div className="lg:col-span-6 flex flex-col justify-center">
+              <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-[var(--color-ink-secondary)] mb-6">
+                <span className="font-medium text-[var(--color-primary)]">Pi Health</span>
+                <span aria-hidden="true" className="text-[var(--color-border-strong)]">/</span>
+                <span>Available on Android soon</span>
+              </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-5 md:mb-6 leading-tight" style={{ color: 'var(--color-text)' }}>
-                Your Health,{' '}
-                <span className="relative inline-block">
-                  <span style={{ color: 'var(--color-primary)' }}>Simplified</span>
-                  <motion.div
-                    className="absolute -bottom-1 sm:-bottom-2 left-0 right-0 h-0.5 sm:h-1 rounded-full"
-                    style={{ backgroundColor: 'var(--color-primary)' }}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ delay: 0.8, duration: 0.6 }}
-                  />
-                </span>
+              <h1 className="text-[clamp(2.35rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--color-ink)] text-balance mb-6 max-w-xl">
+                Your health records, organized with clarity.
               </h1>
 
-              <p className="text-base sm:text-lg md:text-xl lg:text-2xl mb-6 sm:mb-7 md:mb-8 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                Track vitals, medications, lab reports, and wellness with intelligent AI insights.
-                Everything you need in one comprehensive app.
+              <p className="text-[16px] sm:text-[18px] leading-[1.65] text-[var(--color-ink-secondary)] max-w-lg mb-9">
+                Track vitals, medications, lab reports, and guided wellness in one private workspace—paired with plain-language AI insights when you need them.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                <motion.a
-                  href="https://play.google.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-white transition-all shadow-lg hover:shadow-xl text-sm sm:text-base"
-                  style={{ backgroundColor: 'var(--color-primary)' }}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  aria-label="Download Pi Health from Google Play Store"
-                >
-                  <Smartphone className="mr-2 group-hover:rotate-12 transition-transform" size={20} />
-                  Download Now
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
-                </motion.a>
-
-                <motion.a
+              <div className="flex flex-wrap items-center gap-4">
+                <a
                   href="#features"
-                  className="group inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold border-2 transition-all hover:shadow-lg text-sm sm:text-base"
-                  style={{
-                    borderColor: 'var(--color-primary)',
-                    color: 'var(--color-primary)',
-                    backgroundColor: 'white'
-                  }}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  aria-label="Explore features of Pi Health"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-[14px] font-medium text-white bg-[var(--color-ink)] rounded-lg hover:bg-[#262930] transition-colors duration-150 whitespace-nowrap shrink-0"
                 >
-                  Explore Features
-                  <ChevronDown className="ml-2 group-hover:translate-y-1 transition-transform" size={18} />
-                </motion.a>
+                  <span>Explore capabilities</span>
+                  <ArrowRight className="w-4 h-4 opacity-85" aria-hidden="true" />
+                </a>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 px-4 py-3 text-[14px] font-medium text-[var(--color-ink)] hover:text-[var(--color-primary)] transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  <span>Contact team</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
               </div>
+            </div>
 
-              {/* Stats - Responsive */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1, duration: 0.6 }}
-                className="grid grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-10 md:mt-12 pt-6 sm:pt-8 border-t"
-                style={{ borderColor: 'var(--color-border)' }}
-              >
-                <div className="text-center lg:text-left">
-                  <div className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>50+</div>
-                  <div className="text-xs sm:text-sm" style={{ color: 'var(--color-text-secondary)' }}>Health Metrics</div>
-                </div>
-                <div className="text-center lg:text-left">
-                  <div className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>AI</div>
-                  <div className="text-xs sm:text-sm" style={{ color: 'var(--color-text-secondary)' }}>Powered Insights</div>
-                </div>
-                <div className="text-center lg:text-left">
-                  <div className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--color-primary)' }}>24/7</div>
-                  <div className="text-xs sm:text-sm" style={{ color: 'var(--color-text-secondary)' }}>Health Tracking</div>
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Right Content - Floating Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 50 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative mt-8 lg:mt-0"
-            >
-              <motion.div
-                animate={{ y: [0, -20, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl bg-white p-6 sm:p-8 md:p-10"
-              >
-                <div className="absolute top-0 right-0 w-32 sm:w-40 h-32 sm:h-40 rounded-full blur-3xl opacity-20"
-                  style={{ backgroundColor: 'var(--color-primary)' }}
-                />
-
-                <div className="relative z-10 text-center">
-                  <motion.div
-                    animate={{ rotate: [0, 5, -5, 0] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                    className="mb-4 sm:mb-6 flex justify-center"
-                  >
-                    {/* Skeleton Loader */}
-                    {!imageLoaded && (
-                      <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-2xl animate-pulse bg-gray-200" />
-                    )}
-                    <Image
-                      src="/logo.png"
-                      alt="Pi Health Logo"
-                      width={120}
-                      height={120}
-                      className={`mx-auto rounded-2xl transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'} w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32`}
-                      priority
-                      onLoad={() => setImageLoaded(true)}
-                    />
-                  </motion.div>
-
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4">Comprehensive Health Tracking</h3>
-                  <p style={{ color: 'var(--color-text-secondary)' }} className="text-sm sm:text-base md:text-lg">
-                    AI insights, personalized wellness, and complete medical record management
-                  </p>
-
-                  <div className="mt-6 sm:mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full" style={{ backgroundColor: 'rgba(250,138,97,0.1)' }}>
-                    <Smartphone size={16} style={{ color: 'var(--color-primary)' }} />
-                    <span className="text-xs sm:text-sm font-semibold" style={{ color: 'var(--color-primary)' }}>
-                      Available on Android
+            {/* Right Column: Minimalist Interactive Mobile UI Preview (Echoing Actual Pi Health App) */}
+            <div className="lg:col-span-6">
+              <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl overflow-hidden">
+                {/* Preview Switcher Header */}
+                <div className="px-4 sm:px-5 py-3 border-b border-[var(--color-border)] flex flex-wrap items-center justify-between gap-3 bg-[var(--color-surface)]">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white border border-[var(--color-border)] p-0.5 shrink-0">
+                      <Image
+                        src="/logo.png"
+                        alt="Pi Health emblem"
+                        width={20}
+                        height={20}
+                        priority
+                        className="w-full h-full rounded-full object-contain"
+                      />
+                    </span>
+                    <span className="text-[13px] font-semibold tracking-tight text-[var(--color-ink)]">
+                      PI HEALTH
                     </span>
                   </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          className="absolute bottom-4 sm:bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 hidden lg:block"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          aria-hidden="true"
-        >
-          <ChevronDown size={28} className="sm:w-8 sm:h-8" style={{ color: 'var(--color-primary)' }} />
-        </motion.div>
-      </section>
-
-      {/* Features Section - Fully Responsive */}
-      <section id="features" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-20">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={containerVariants}
-            className="max-w-7xl mx-auto"
-          >
-            <motion.div variants={itemVariants} className="text-center mb-10 sm:mb-12 md:mb-16">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 px-4" style={{ color: 'var(--color-text)' }}>
-                Powerful Features for Complete Health Management
-              </h2>
-              <p className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto px-4" style={{ color: 'var(--color-text-secondary)' }}>
-                Everything you need to track, analyze, and improve your health
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {features.map((feature, index) => (
-                <motion.div
-                  key={index}
-                  variants={itemVariants}
-                  whileHover={{ y: -8, scale: 1.02 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <FeatureCard {...feature} />
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* How It Works Section - Responsive */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-b from-background to-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-20">
-          <div className="max-w-7xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-10 sm:mb-12 md:mb-16"
-            >
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 px-4" style={{ color: 'var(--color-text)' }}>
-                How Pi Health Works
-              </h2>
-              <p className="text-base sm:text-lg md:text-xl px-4" style={{ color: 'var(--color-text-secondary)' }}>
-                Get started in three simple steps
-              </p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
-              {[
-                {
-                  step: "01",
-                  title: "Download & Sign Up",
-                  description: "Get Pi Health from Play Store and create your secure account in seconds"
-                },
-                {
-                  step: "02",
-                  title: "Track Your Health",
-                  description: "Log vitals, upload reports, scan prescriptions, and track medications effortlessly"
-                },
-                {
-                  step: "03",
-                  title: "Get AI Insights",
-                  description: "Receive personalized health insights and recommendations powered by AI"
-                }
-              ].map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.2 }}
-                  className="relative"
-                >
-                  <div className="bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 h-full">
-                    <div className="text-5xl sm:text-6xl font-bold mb-3 sm:mb-4 opacity-10" style={{ color: 'var(--color-primary)' }}>
-                      {item.step}
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3" style={{ color: 'var(--color-text)' }}>
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-base" style={{ color: 'var(--color-text-secondary)' }}>
-                      {item.description}
-                    </p>
+                  {/* Interactive View Tabs */}
+                  <div
+                    role="tablist"
+                    aria-label="Mobile interface preview"
+                    className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--color-surface-subtle)]"
+                  >
+                    {(
+                      [
+                        { id: 'dashboard', label: 'Home' },
+                        { id: 'library', label: 'Library' },
+                        { id: 'wellness', label: 'Wellness' },
+                      ] as const
+                    ).map((tab) => {
+                      const active = activePreview === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setActivePreview(tab.id)}
+                          className={`px-3 py-1 text-[12px] font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                            active
+                              ? 'bg-[var(--color-surface)] text-[var(--color-ink)] shadow-xs'
+                              : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
                   </div>
+                </div>
 
-                  {index < 2 && (
-                    <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 z-10">
-                      <ArrowRight size={24} className="lg:w-7 lg:h-7" style={{ color: 'var(--color-primary)' }} />
+                {/* Inner Mobile Surface — Authentic Warm Ivory Canvas (#FEF5EC) */}
+                <div className="bg-[var(--color-app-canvas)] p-5 sm:p-6 min-h-[348px] flex flex-col justify-between">
+                  {activePreview === 'dashboard' && (
+                    <div className="space-y-4">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p
+                          className="text-[18px] font-semibold text-[var(--color-ink)] tracking-tight"
+                          style={{ fontFamily: 'var(--font-display)' }}
+                        >
+                          Good Morning, Alex
+                        </p>
+                        <span
+                          className="text-[11px] text-[var(--color-ink-muted)]"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          Today
+                        </span>
+                      </div>
+
+                      {/* 4 Vital Metric Cards from Actual App */}
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        {appVitals.map((vital) => {
+                          const Icon = vital.icon;
+                          return (
+                            <div
+                              key={vital.label}
+                              className="bg-white rounded-xl border border-[#F0E6DC] px-3 py-3 text-center"
+                            >
+                              <Icon
+                                className={`w-4 h-4 mx-auto mb-1.5 ${vital.iconColor}`}
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                              />
+                              <p className="text-[11px] text-[var(--color-ink-muted)]">
+                                {vital.label}
+                              </p>
+                              <p className="text-[15px] font-semibold text-[var(--color-ink)] tabular-nums mt-0.5">
+                                {vital.value}
+                              </p>
+                              <p className="text-[10px] text-[var(--color-ink-muted)]">
+                                {vital.unit}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* 4x2 Quick Modules Echoing Actual Home Grid */}
+                      <div className="grid grid-cols-4 gap-2.5">
+                        {appModules.map((mod) => {
+                          const Icon = mod.icon;
+                          return (
+                            <div
+                              key={mod.label}
+                              className="bg-white rounded-xl border border-[#F0E6DC] py-3 px-1.5 flex flex-col items-center justify-center gap-1.5"
+                            >
+                              <span className="w-8 h-8 rounded-full bg-[var(--color-primary-light)] flex items-center justify-center">
+                                <Icon
+                                  className="w-3.5 h-3.5 text-[var(--color-primary-vivid)]"
+                                  strokeWidth={1.75}
+                                  aria-hidden="true"
+                                />
+                              </span>
+                              <span className="text-[11px] font-medium text-[var(--color-ink)] truncate max-w-full">
+                                {mod.label}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   )}
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* FAQ Section - Modern Accordion */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-20">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-8 sm:mb-10 md:mb-12"
-            >
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 px-4" style={{ color: 'var(--color-text)' }}>
-                Frequently Asked Questions
-              </h2>
-              <p className="text-base sm:text-lg md:text-xl px-4" style={{ color: 'var(--color-text-secondary)' }}>
-                Everything you need to know about Pi Health
-              </p>
-            </motion.div>
+                  {activePreview === 'library' && (
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#EFE3D7]">
+                        <p className="text-[15px] font-semibold text-[var(--color-ink)]">
+                          Health Library · Comparison
+                        </p>
+                        <span className="text-[11px] font-medium text-[var(--color-primary)]">
+                          Learning Zone
+                        </span>
+                      </div>
 
-            <div className="space-y-3 sm:space-y-4">
-              {faqs.map((faq, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-xl border-2 overflow-hidden transition-all duration-300"
-                  style={{
-                    borderColor: openFaq === index ? 'var(--color-primary)' : 'var(--color-border)',
-                    boxShadow: openFaq === index ? '0 4px 20px rgba(250, 138, 97, 0.15)' : 'none'
-                  }}
-                >
-                  <button
-                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2"
-                    style={{
-                      backgroundColor: openFaq === index ? 'rgba(250, 138, 97, 0.05)' : 'white',
-                      '--tw-ring-color': 'var(--color-primary)'
-                    } as React.CSSProperties}
-                    aria-expanded={openFaq === index}
-                    aria-controls={`faq-answer-${index}`}
-                  >
-                    <span className="font-semibold text-sm sm:text-base md:text-lg pr-4" style={{ color: 'var(--color-text)' }}>
-                      {faq.question}
-                    </span>
-                    <motion.div
-                      animate={{ rotate: openFaq === index ? 180 : 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="flex-shrink-0"
-                    >
-                      <ChevronDown size={20} className="sm:w-6 sm:h-6" style={{ color: 'var(--color-primary)' }} />
-                    </motion.div>
-                  </button>
-
-                  <AnimatePresence>
-                    {openFaq === index && (
-                      <motion.div
-                        id={`faq-answer-${index}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        role="region"
-                        aria-labelledby={`faq-question-${index}`}
-                      >
-                        <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-2 text-sm sm:text-base" style={{ color: 'var(--color-text-secondary)' }}>
-                          {faq.answer}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="bg-white rounded-xl border border-[#F0E6DC] p-4 space-y-2.5">
+                          <p className="text-[13px] font-semibold text-[var(--color-ink)]">
+                            Complete Blood Count (CBC)
+                          </p>
+                          <div>
+                            <p className="text-[11px] font-medium text-[var(--color-primary)]">
+                              Purpose
+                            </p>
+                            <p className="text-[12px] leading-relaxed text-[var(--color-ink-secondary)] mt-0.5">
+                              Evaluates overall health and detects anemia, infection, and blood disorders.
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[11px] font-medium text-[var(--color-primary)]">
+                              Normal Range
+                            </p>
+                            <p
+                              className="text-[11px] text-[var(--color-ink-secondary)] tabular-nums mt-0.5"
+                              style={{ fontFamily: 'var(--font-mono)' }}
+                            >
+                              RBC 4.5–5.5M/µL · WBC 4–11k/µL
+                            </p>
+                          </div>
                         </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+
+                        <div className="bg-white rounded-xl border border-[#F0E6DC] p-4 space-y-2.5">
+                          <p className="text-[13px] font-semibold text-[var(--color-ink)]">
+                            Liver Function Tests (LFT)
+                          </p>
+                          <div>
+                            <p className="text-[11px] font-medium text-[var(--color-primary)]">
+                              Purpose
+                            </p>
+                            <p className="text-[12px] leading-relaxed text-[var(--color-ink-secondary)] mt-0.5">
+                              Assesses liver enzymes, proteins, and bilirubin levels to monitor liver health.
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[11px] font-medium text-[var(--color-primary)]">
+                              Normal Range
+                            </p>
+                            <p
+                              className="text-[11px] text-[var(--color-ink-secondary)] tabular-nums mt-0.5"
+                              style={{ fontFamily: 'var(--font-mono)' }}
+                            >
+                              ALT 7–56 U/L · AST 10–40 U/L
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-xl border border-[#F0E6DC] px-4 py-3 flex items-center justify-between text-[12px]">
+                        <span className="text-[var(--color-ink-secondary)]">
+                          Directory covers pathology &amp; radiology panels
+                        </span>
+                        <span
+                          className="text-[11px] text-[var(--color-ink-muted)]"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          Side-by-side
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {activePreview === 'wellness' && (
+                    <div className="space-y-3.5">
+                      <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[#EFE3D7]">
+                        <p className="text-[15px] font-semibold text-[var(--color-ink)]">
+                          Skin &amp; Hair Care
+                        </p>
+                        <span
+                          className="text-[11px] text-[var(--color-ink-muted)]"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
+                          30-day program
+                        </span>
+                      </div>
+
+                      <div className="bg-white rounded-xl border border-[#F0E6DC] divide-y divide-[#F4ECE4]">
+                        {[
+                          { task: 'Take hair vitamins (if prescribed)', time: '14:00' },
+                          { task: '5-minute scalp massage', time: '20:00' },
+                          { task: 'Complete night skincare routine', time: '22:00' },
+                        ].map((item) => (
+                          <div
+                            key={item.task}
+                            className="px-3.5 py-2.5 flex items-center justify-between gap-3"
+                          >
+                            <span className="text-[12px] text-[var(--color-ink)]">
+                              {item.task}
+                            </span>
+                            <span
+                              className="text-[11px] text-[var(--color-ink-muted)] tabular-nums shrink-0"
+                              style={{ fontFamily: 'var(--font-mono)' }}
+                            >
+                              {item.time}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="bg-white rounded-xl border border-[#F0E6DC] p-3.5">
+                        <p className="text-[12px] font-semibold text-[var(--color-ink)] mb-2.5">
+                          Morning Routine
+                        </p>
+                        <div className="space-y-2">
+                          {[
+                            { step: '1', name: 'Gentle Cleanser', duration: '2 min' },
+                            { step: '2', name: 'Toner', duration: '1 min' },
+                            { step: '3', name: 'Vitamin C Serum', duration: '2 min' },
+                          ].map((routine) => (
+                            <div
+                              key={routine.step}
+                              className="flex items-center justify-between bg-[var(--color-app-canvas)]/70 rounded-lg px-3 py-2"
+                            >
+                              <div className="flex items-center gap-2.5">
+                                <span className="w-5 h-5 rounded-full bg-[var(--color-primary-vivid)] text-white text-[11px] font-semibold inline-flex items-center justify-center shrink-0">
+                                  {routine.step}
+                                </span>
+                                <span className="text-[12px] font-medium text-[var(--color-ink)]">
+                                  {routine.name}
+                                </span>
+                              </div>
+                              <span className="text-[11px] text-[var(--color-ink-muted)]">
+                                {routine.duration}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Distilled Bottom App Navigation Echoing Real Mobile Bar */}
+                  <div className="mt-5 bg-white rounded-xl border border-[#F0E6DC] px-4 py-2 flex items-center justify-between text-[10px] text-[var(--color-ink-muted)]">
+                    <span className="flex flex-col items-center gap-0.5 text-[var(--color-primary)] font-medium">
+                      <HomeIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                      Home
+                    </span>
+                    <span className="flex flex-col items-center gap-0.5">
+                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                      History
+                    </span>
+                    <span className="flex flex-col items-center gap-0.5">
+                      <span className="w-7 h-7 -mt-3 rounded-full bg-[var(--color-primary-vivid)] text-white inline-flex items-center justify-center shadow-xs">
+                        <Plus className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                      <span className="text-[var(--color-primary)] font-medium">Analyze</span>
+                    </span>
+                    <span className="flex flex-col items-center gap-0.5">
+                      <Activity className="w-3.5 h-3.5" aria-hidden="true" />
+                      Vitals
+                    </span>
+                    <span className="flex flex-col items-center gap-0.5">
+                      <User className="w-3.5 h-3.5" aria-hidden="true" />
+                      Profile
+                    </span>
+                  </div>
+                </div>
+
+                {/* Quiet Preview Footer */}
+                <div className="px-5 py-3.5 bg-[var(--color-surface)] border-t border-[var(--color-border)] flex items-center justify-between gap-4 text-[12px] text-[var(--color-ink-secondary)]">
+                  <span>Available on Android soon · iOS planned</span>
+                  <Link
+                    href="/privacy"
+                    className="text-[var(--color-ink)] hover:text-[var(--color-primary)] font-medium transition-colors duration-150 whitespace-nowrap shrink-0"
+                  >
+                    Privacy &rarr;
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Quiet Baseline Strip */}
+          <div className="mt-16 pt-8 border-t border-[var(--color-border)] grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+            <div>
+              <p
+                className="text-[22px] font-semibold text-[var(--color-ink)] tabular-nums tracking-tight"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                50+
+              </p>
+              <p className="text-[13px] text-[var(--color-ink-secondary)] mt-1">
+                Health metrics, vitals, and lab parameters tracked over time
+              </p>
+            </div>
+            <div>
+              <p
+                className="text-[22px] font-semibold text-[var(--color-ink)] tracking-tight"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Gemini AI
+              </p>
+              <p className="text-[13px] text-[var(--color-ink-secondary)] mt-1">
+                Plain-language summaries for lab reports, prescriptions, and meals
+              </p>
+            </div>
+            <div>
+              <p
+                className="text-[22px] font-semibold text-[var(--color-ink)] tracking-tight"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                Private by default
+              </p>
+              <p className="text-[13px] text-[var(--color-ink-secondary)] mt-1">
+                Encrypted storage with PDF export and permanent account deletion
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Capabilities Section — Hairline Grid */}
+      <section id="features" className="py-20 sm:py-28">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mb-12 sm:mb-16">
+            <p className="text-[13px] font-medium text-[var(--color-primary)] mb-3">
+              Capabilities
+            </p>
+            <h2 className="text-[28px] sm:text-[36px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--color-ink)] text-balance mb-4">
+              Built for everyday health tracking and long-term clarity.
+            </h2>
+            <p className="text-[16px] leading-[1.65] text-[var(--color-ink-secondary)]">
+              Every module in the Pi Health app focuses on calm, structured record-keeping—from routine blood pressure logs to comparing lab results across visits.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-border)] border border-[var(--color-border)] rounded-xl overflow-hidden">
+            {features.map((feature) => (
+              <FeatureCard
+                key={feature.index}
+                index={feature.index}
+                icon={feature.icon}
+                title={feature.title}
+                description={feature.description}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works — Architectural Sequence */}
+      <section
+        id="how-it-works"
+        className="py-20 sm:py-28 border-t border-[var(--color-border)] bg-[var(--color-surface)]"
+      >
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <div className="lg:col-span-4">
+              <p className="text-[13px] font-medium text-[var(--color-primary)] mb-3">
+                Workflow
+              </p>
+              <h2 className="text-[28px] sm:text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--color-ink)] text-balance mb-4">
+                Three steps from scattered records to a clear timeline.
+              </h2>
+              <p className="text-[15px] leading-[1.65] text-[var(--color-ink-secondary)]">
+                No complex setup or clinical jargon required. Start with a single reading or upload an existing report.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 divide-y divide-[var(--color-border)] border-t lg:border-t-0 border-[var(--color-border)]">
+              {steps.map((step) => (
+                <div
+                  key={step.number}
+                  className="py-7 first:lg:pt-1 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline"
+                >
+                  <span
+                    className="sm:col-span-2 text-[13px] text-[var(--color-primary)] tabular-nums"
+                    style={{ fontFamily: 'var(--font-mono)' }}
+                  >
+                    {step.number}
+                  </span>
+                  <div className="sm:col-span-10">
+                    <h3 className="text-[18px] font-semibold text-[var(--color-ink)] mb-2 tracking-[-0.015em]">
+                      {step.title}
+                    </h3>
+                    <p className="text-[15px] leading-[1.65] text-[var(--color-ink-secondary)] max-w-xl">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Privacy & Security Section */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-br from-primary/5 via-background to-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-20">
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="bg-white/80 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 lg:p-16 shadow-2xl border border-gray-100"
-            >
-              <div className="flex items-center justify-center mb-6 sm:mb-8">
-                <motion.div
-                  animate={{ scale: [1, 1.1, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <Shield size={48} className="sm:w-14 sm:h-14 md:w-16 md:h-16" style={{ color: 'var(--color-primary)' }} />
-                </motion.div>
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-4 sm:mb-5 md:mb-6 px-4" style={{ color: 'var(--color-text)' }}>
-                Your Health Data is Private & Secure
-              </h2>
-
-              <p className="text-center text-sm sm:text-base md:text-lg mb-6 sm:mb-8 max-w-3xl mx-auto px-4" style={{ color: 'var(--color-text-secondary)' }}>
-                We use Firebase Cloud Firestore with enterprise-grade encryption to protect your sensitive health information.
-                Your data belongs to you, and only you can access it.
+      {/* Privacy & Data Ownership */}
+      <section className="py-20 sm:py-28 border-t border-[var(--color-border)]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5">
+              <p className="text-[13px] font-medium text-[var(--color-primary)] mb-3">
+                Privacy &amp; Security
               </p>
-
-              <div className="grid sm:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
-                {[
-                  { icon: Shield, text: "End-to-End Encryption" },
-                  { icon: Check, text: "GDPR Compliant" },
-                  { icon: Check, text: "No Data Selling" }
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 sm:gap-3 justify-center p-3 sm:p-4 rounded-xl bg-white/50 backdrop-blur-sm">
-                    <item.icon size={18} className="sm:w-5 sm:h-5 flex-shrink-0" style={{ color: 'var(--color-primary)' }} />
-                    <span className="font-medium text-sm sm:text-base" style={{ color: 'var(--color-text)' }}>{item.text}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex justify-center">
-                <a
+              <h2 className="text-[28px] sm:text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--color-ink)] text-balance mb-4">
+                Your health data belongs strictly to you.
+              </h2>
+              <p className="text-[15px] leading-[1.65] text-[var(--color-ink-secondary)] mb-6">
+                Pi Health stores records on Firebase Cloud Firestore with enterprise-grade encryption. We never sell personal health data or share it with advertisers.
+              </p>
+              <div className="flex flex-wrap items-center gap-6 text-[14px] font-medium">
+                <Link
                   href="/privacy"
-                  className="inline-flex items-center px-6 sm:px-8 py-3 rounded-xl font-semibold border-2 transition-all hover:scale-105 hover:shadow-lg text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-offset-2"
-                  style={{
-                    borderColor: 'var(--color-primary)',
-                    color: 'var(--color-primary)',
-                    '--tw-ring-color': 'var(--color-primary)'
-                  } as React.CSSProperties}
-                  aria-label="Read our privacy policy"
+                  className="inline-flex items-center gap-1.5 text-[var(--color-ink)] hover:text-[var(--color-primary)] transition-colors duration-150"
                 >
-                  Read Privacy Policy
-                  <ArrowRight className="ml-2" size={16} />
-                </a>
+                  <span>Read Privacy Policy</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/data-deletion"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  Data Deletion Policy
+                </Link>
               </div>
-            </motion.div>
+            </div>
+
+            <div className="lg:col-span-7 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl divide-y divide-[var(--color-border)]">
+              <div className="p-6 sm:p-7">
+                <h3 className="text-[16px] font-semibold text-[var(--color-ink)] mb-1.5">
+                  Encrypted cloud storage
+                </h3>
+                <p className="text-[14px] leading-[1.65] text-[var(--color-ink-secondary)]">
+                  Account credentials, vitals logs, and uploaded documents are protected with Firebase Authentication and encrypted cloud storage.
+                </p>
+              </div>
+              <div className="p-6 sm:p-7">
+                <h3 className="text-[16px] font-semibold text-[var(--color-ink)] mb-1.5">
+                  Zero data selling
+                </h3>
+                <p className="text-[14px] leading-[1.65] text-[var(--color-ink-secondary)]">
+                  Your records are never sold to third parties or shared with marketers. Third-party processing is strictly limited to storage and user-requested AI summaries.
+                </p>
+              </div>
+              <div className="p-6 sm:p-7">
+                <h3 className="text-[16px] font-semibold text-[var(--color-ink)] mb-1.5">
+                  Full export and permanent removal
+                </h3>
+                <p className="text-[14px] leading-[1.65] text-[var(--color-ink-secondary)]">
+                  Export health reports as PDF anytime or permanently delete your account and all uploaded files directly in settings or by email.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-gradient-to-r from-primary to-primary-dark text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 bg-white rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-0 w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 bg-white rounded-full blur-3xl" />
+      {/* FAQ Section — Editorial Hairline Accordion */}
+      <section
+        id="faq"
+        className="py-20 sm:py-28 border-t border-[var(--color-border)] bg-[var(--color-surface)]"
+      >
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-4">
+              <p className="text-[13px] font-medium text-[var(--color-primary)] mb-3">
+                Questions
+              </p>
+              <h2 className="text-[28px] sm:text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--color-ink)] text-balance mb-4">
+                Frequently asked questions.
+              </h2>
+              <p className="text-[15px] leading-[1.65] text-[var(--color-ink-secondary)]">
+                Need something specific?{' '}
+                <Link
+                  href="/contact"
+                  className="text-[var(--color-ink)] underline underline-offset-4 decoration-[var(--color-border-strong)] hover:decoration-[var(--color-ink)] transition-colors"
+                >
+                  Contact our team
+                </Link>
+                .
+              </p>
+            </div>
+
+            <div className="lg:col-span-8 border-t border-[var(--color-border)] divide-y divide-[var(--color-border)]">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      className="w-full py-5 sm:py-6 flex items-center justify-between gap-6 text-left group"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
+                    >
+                      <span className="text-[16px] font-medium text-[var(--color-ink)] group-hover:text-[var(--color-primary)] transition-colors duration-150">
+                        {faq.question}
+                      </span>
+                      <span className="shrink-0 text-[var(--color-ink-muted)] group-hover:text-[var(--color-ink)] transition-colors duration-150">
+                        {isOpen ? (
+                          <Minus className="w-4 h-4" aria-hidden="true" />
+                        ) : (
+                          <Plus className="w-4 h-4" aria-hidden="true" />
+                        )}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div
+                        id={`faq-answer-${index}`}
+                        role="region"
+                        className="pb-6 pr-10 text-[15px] leading-[1.65] text-[var(--color-ink-secondary)]"
+                      >
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-20 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-5 md:mb-6 px-4"
-            >
-              Start Your Health Journey Today
-            </motion.h2>
+      {/* Final Callout — Honest Coming Soon Band (No Download Buttons) */}
+      <section className="py-20 sm:py-24 border-t border-[var(--color-border)]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div className="bg-[var(--color-ink)] text-white rounded-2xl px-7 py-12 sm:px-14 sm:py-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="max-w-xl">
+              <p className="text-[13px] text-[#F5A88F] mb-3">
+                In Development · Available on Android soon
+              </p>
+              <h2 className="text-[26px] sm:text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-balance mb-3">
+                Keep your health records in one calm, private place.
+              </h2>
+              <p className="text-[15px] leading-[1.65] text-white/70">
+                Pi Health is currently being prepared for release on Android. Have questions, feedback, or privacy inquiries? Reach out directly.
+              </p>
+            </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-base sm:text-lg md:text-xl mb-8 sm:mb-10 opacity-90 px-4"
-            >
-              Take control of your health data. Download Pi Health free on Android.
-            </motion.p>
-
-            <motion.a
-              href="https://play.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-bold text-base sm:text-lg bg-white shadow-2xl hover:shadow-3xl transition-all"
-              style={{ color: 'var(--color-primary)' }}
-              whileHover={{ scale: 1.05, y: -4 }}
-              whileTap={{ scale: 0.98 }}
-              aria-label="Download Pi Health - It's Free"
-            >
-              <Smartphone className="mr-2 sm:mr-3 group-hover:rotate-12 transition-transform" size={24} />
-              Get Started &mdash; It&apos;s Free
-              <ArrowRight className="ml-2 sm:ml-3 group-hover:translate-x-2 transition-transform" size={20} />
-            </motion.a>
+            <div className="shrink-0">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-[14px] font-medium text-[var(--color-ink)] bg-white rounded-lg hover:bg-[#F5EFE8] transition-colors duration-150 whitespace-nowrap shrink-0"
+              >
+                <span>Contact Us</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

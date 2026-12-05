@@ -1,12 +1,35 @@
 import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
 const siteConfig = {
   name: "Pi Health",
   title: "Pi Health | AI-Powered Health Tracking App",
-  description: "Track vitals, medications, lab reports, and wellness with AI insights. Comprehensive health companion for Android with pregnancy care, child health tracking, and personalized wellness programs.",
+  description:
+    "Track vitals, medications, lab reports, and wellness with AI insights. Comprehensive health companion for Android with pregnancy care, child health tracking, and personalized wellness programs.",
   url: "https://pihealth.online",
   ogImage: "https://pihealth.online/og-image.jpg",
   keywords: [
@@ -24,18 +47,18 @@ const siteConfig = {
     "nutrition tracker",
     "health companion",
     "medical records",
-    "symptom tracker"
-  ]
+    "symptom tracker",
+  ],
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FA8A61' },
-    { media: '(prefers-color-scheme: dark)', color: '#FA8A61' }
+    { media: "(prefers-color-scheme: light)", color: "#FBF9F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#16181D" },
   ],
 };
 
@@ -43,7 +66,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s | ${siteConfig.name}`
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
@@ -51,7 +74,7 @@ export const metadata: Metadata = {
     {
       name: "Pi Health",
       url: siteConfig.url,
-    }
+    },
   ],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -61,13 +84,11 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
-
-  // Open Graph
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -81,28 +102,22 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "Pi Health - AI-Powered Health Tracking App",
-      }
+      },
     ],
   },
-
-  // Twitter Card
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
-
-  // Icons
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
       { url: "/icon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/icon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     other: [
       {
         rel: "mask-icon",
@@ -110,53 +125,40 @@ export const metadata: Metadata = {
       },
     ],
   },
-
-  // Manifest
   manifest: "/manifest.json",
-
-  // Alternates
   alternates: {
     canonical: siteConfig.url,
   },
-
-  // App Links (for mobile app)
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
     title: siteConfig.name,
   },
-
-  // Format Detection
   formatDetection: {
     telephone: false,
     email: false,
     address: false,
   },
-
-  // Category
   category: "health",
-
-  // Additional meta tags
   other: {
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "default",
   },
 };
 
-// JSON-LD Structured Data
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
-  "name": "Pi Health",
-  "applicationCategory": "HealthApplication",
-  "operatingSystem": "Android",
-  "offers": {
+  name: "Pi Health",
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Android",
+  offers: {
     "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
+    price: "0",
+    priceCurrency: "USD",
   },
-  "description": siteConfig.description,
-  "featureList": [
+  description: siteConfig.description,
+  featureList: [
     "Vital Signs Tracking",
     "Medication Management",
     "Lab Report Analysis",
@@ -164,34 +166,34 @@ const jsonLd = {
     "Pregnancy Tracking",
     "Child Health Monitoring",
     "Nutrition Tracking",
-    "Wellness Programs"
+    "Wellness Programs",
   ],
-  "creator": {
+  creator: {
     "@type": "Organization",
-    "name": "Pi Health",
-    "url": siteConfig.url
-  }
+    name: "Pi Health",
+    url: siteConfig.url,
+  },
 };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Pi Health",
-  "url": siteConfig.url,
-  "logo": `${siteConfig.url}/logo.png`,
-  "contactPoint": {
+  name: "Pi Health",
+  url: siteConfig.url,
+  logo: `${siteConfig.url}/logo.png`,
+  contactPoint: {
     "@type": "ContactPoint",
-    "email": "narisnarender@gmail.com",
-    "contactType": "Customer Support"
-  }
+    email: "narisnarender@gmail.com",
+    contactType: "Customer Support",
+  },
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": siteConfig.name,
-  "url": siteConfig.url,
-  "description": siteConfig.description
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
 };
 
 export default function RootLayout({
@@ -200,9 +202,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+    >
       <head>
-        {/* Structured Data - JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -215,15 +220,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-
-        {/* Preconnect to external domains */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* DNS Prefetch */}
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
       </head>
-      <body className="antialiased">
+      <body className="antialiased bg-[var(--color-background)] text-[var(--color-ink)]">
         <Header />
         <main className="min-h-screen" id="main-content" role="main">
           {children}

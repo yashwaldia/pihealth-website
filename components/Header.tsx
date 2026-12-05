@@ -4,107 +4,129 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' },
+  { href: '/data-deletion', label: 'Data Deletion' },
+];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/privacy', label: 'Privacy Policy' },
-    { href: '/terms', label: 'Terms' },
-    { href: '/data-deletion', label: 'Data Deletion' },
-    { href: '/contact', label: 'Contact' },
-  ];
-
   const isActive = (href: string) => pathname === href;
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-border shadow-sm">
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2 group">
-            <motion.div whileHover={{ rotate: 5 }} transition={{ duration: 0.3 }}>
-              <Image
-                src="/logo.png"
-                alt="Pi Health Logo"
-                width={40}
-                height={40}
-                className="rounded-lg w-8 h-8 sm:w-10 sm:h-10"
-              />
-            </motion.div>
-            <span className="text-xl sm:text-2xl font-bold group-hover:scale-105 transition-transform" style={{ color: 'var(--color-primary)' }}>
-              Pi Health
-            </span>
-          </Link>
+    <header className="sticky top-0 z-50 bg-[var(--color-background)]/88 backdrop-blur-md border-b border-[var(--color-border)]">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Wordmark */}
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[var(--color-ink)] whitespace-nowrap shrink-0"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[var(--color-border)] p-0.5 shrink-0">
+            <Image
+              src="/logo.png"
+              alt="Pi Health"
+              width={24}
+              height={24}
+              className="w-full h-full rounded-full object-contain"
+            />
+          </span>
+          <span>Pi Health</span>
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
-            {navLinks.map((link) => (
+        {/* Zone 2: Primary Navigation Links */}
+        <nav
+          aria-label="Primary"
+          className="hidden md:flex items-center gap-7 text-[14px]"
+        >
+          {navLinks.map((link) => {
+            const active = isActive(link.href);
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3 lg:px-4 py-2 rounded-lg text-sm lg:text-base font-medium transition-all duration-200 ${
-                  isActive(link.href)
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-text hover:text-primary hover:bg-primary/5'
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  active
+                    ? 'text-[var(--color-ink)] font-medium'
+                    : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
                 }`}
               >
                 {link.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 -bottom-[21px] h-[1.5px] bg-[var(--color-primary-vivid)]"
+                  />
+                )}
               </Link>
-            ))}
-          </div>
+            );
+          })}
+        </nav>
 
-          {/* Mobile Menu Button */}
+        {/* Zone 3: Single Primary Action + Mobile Trigger */}
+        <div className="flex items-center gap-3 shrink-0">
+          <Link
+            href="/contact"
+            className={`hidden sm:inline-flex items-center px-4 py-2 text-[13px] font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 ${
+              isActive('/contact')
+                ? 'bg-[var(--color-primary-vivid)] text-white'
+                : 'bg-[var(--color-ink)] text-white hover:bg-[#262930]'
+            }`}
+          >
+            Contact
+          </Link>
+
           <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-text hover:text-primary rounded-lg hover:bg-primary/5 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)] rounded-lg transition-colors duration-150"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
+      </div>
 
-        {/* Mobile Navigation - Slide Down */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="md:hidden overflow-hidden"
-            >
-              <div className="pt-4 pb-2 space-y-1">
-                {navLinks.map((link, index) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ x: -20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`block px-4 py-3 rounded-lg text-base font-medium transition-all ${
-                        isActive(link.href)
-                          ? 'bg-primary/10 text-primary'
-                          : 'text-text hover:text-primary hover:bg-primary/5'
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
+      {/* Mobile Navigation Panel */}
+      {isMenuOpen && (
+        <div className="md:hidden border-t border-[var(--color-border)] bg-[var(--color-background)]">
+          <div className="max-w-[1200px] mx-auto px-5 py-4 flex flex-col gap-1">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`py-2.5 text-[15px] transition-colors duration-150 ${
+                    active
+                      ? 'text-[var(--color-ink)] font-medium'
+                      : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <div className="pt-3 mt-2 border-t border-[var(--color-border)]">
+              <Link
+                href="/contact"
+                onClick={() => setIsMenuOpen(false)}
+                className="inline-flex items-center justify-center w-full px-4 py-2.5 text-[14px] font-medium text-white bg-[var(--color-ink)] rounded-lg hover:bg-[#262930] transition-colors duration-150"
+              >
+                Contact
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

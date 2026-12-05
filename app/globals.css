@@ -1,211 +1,87 @@
 @import "tailwindcss";
 
-/* Tailwind v4 Theme Configuration */
-@theme {
-  /* Pi-Health Brand Colors */
-  --color-primary: #fa8a61;
-  --color-primary-dark: #FF7B54;
-  --color-primary-light: #FFB199;
-  
-  --color-background: #FFF5F0;
-  --color-background-card: #FFFFFF;
-  
-  --color-text: #2D3748;
-  --color-text-secondary: #5A5A5A;
-  --color-text-light: #A0A0A0;
-  
-  --color-border: #FFD4C4;
-  
-  /* Status Colors */
-  --color-status-error: #ef4444;
-  --color-status-success: #22c55e;
-  --color-status-warning: #f59e0b;
-  
-  /* Fonts */
-  --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  
-  /* Shadows */
-  --shadow-soft: 0 2px 15px rgba(250, 138, 97, 0.1);
-  --shadow-medium: 0 4px 25px rgba(250, 138, 97, 0.15);
-  --shadow-strong: 0 8px 40px rgba(250, 138, 97, 0.2);
-  
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+@theme inline {
+  /* Minimalist Architectural Palette — Harmonized with Pi Health Mobile App */
+  --color-background: #FBF9F6;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F6F1EA;
+  --color-app-canvas: #FEF5EC;
+
+  --color-ink: #16181D;
+  --color-ink-secondary: #555961;
+  --color-ink-muted: #828790;
+
+  --color-border: #EAE4DC;
+  --color-border-strong: #D6CEC3;
+
+  /* Authentic Pi Health Coral-Terracotta Accent (from Mobile UI #EF805E) */
+  --color-primary: #C85A38;
+  --color-primary-vivid: #EF805E;
+  --color-primary-dark: #AE4A2B;
+  --color-primary-light: #FDF1EA;
+
+  /* Semantic Status (muted editorial tones) */
+  --color-status-error: #B42318;
+  --color-status-success: #15803D;
+  --color-status-warning: #9A5B13;
+
+  /* Typography */
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Base Styles */
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+}
+
 body {
-  color: var(--color-text);
-  background: var(--color-background);
-  font-family: var(--font-family-sans);
+  color: var(--color-ink);
+  background-color: var(--color-background);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-primary-light);
-  border-radius: 5px;
-  transition: background var(--transition-fast);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
-}
-
-/* Selection */
 ::selection {
-  background: var(--color-primary);
-  color: white;
+  background-color: var(--color-ink);
+  color: #FFFFFF;
 }
 
-::-moz-selection {
-  background: var(--color-primary);
-  color: white;
-}
-
-/* Focus visible for accessibility */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-primary-vivid);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Utility Classes */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-  
-  /* Glass morphism */
-  .glass {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-  
-  .glass-strong {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-  
-  /* Gradients */
-  .gradient-primary {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  }
-  
-  .gradient-soft {
-    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
-  }
-  
-  /* Animations */
-  .animate-fade-in {
-    animation: fadeIn var(--transition-base) ease-in;
-  }
-  
-  .animate-slide-up {
-    animation: slideUp var(--transition-slow) ease-out;
-  }
-  
-  .animate-scale {
-    animation: scale var(--transition-base) ease-out;
-  }
-  
-  /* Shadows */
-  .shadow-soft {
-    box-shadow: var(--shadow-soft);
-  }
-  
-  .shadow-medium {
-    box-shadow: var(--shadow-medium);
-  }
-  
-  .shadow-strong {
-    box-shadow: var(--shadow-strong);
-  }
-  
-  /* Interactive states */
-  .hover-lift {
-    transition: transform var(--transition-base), box-shadow var(--transition-base);
-  }
-  
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-medium);
-  }
+/* Subtle architectural grid background (Interlatent-inspired restraint) */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 24, 29, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 24, 29, 0.038) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Keyframe Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.mask-radial-fade {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes scale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-/* Loading skeleton */
-.skeleton {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite;
-}
-
-/* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -214,18 +90,17 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  
+
   html {
     scroll-behavior: auto;
   }
 }
 
-/* Print styles */
 @media print {
   body {
-    background: white;
+    background: #FFFFFF;
   }
-  
+
   .no-print {
     display: none !important;
   }

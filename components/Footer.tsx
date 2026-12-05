@@ -1,117 +1,141 @@
 import Link from 'next/link';
-import { Mail, Shield, FileText } from 'lucide-react';
 import Image from 'next/image';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-b from-white to-background border-t border-border mt-12 sm:mt-16 md:mt-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
-          {/* About */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center space-x-2 mb-4 group">
-              <Image
-                src="/logo.png"
-                alt="Pi Health Logo"
-                width={32}
-                height={32}
-                className="rounded-lg"
-              />
-              <h3 className="font-bold text-lg sm:text-xl text-primary group-hover:scale-105 transition-transform">
-                Pi Health
-              </h3>
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-background)]">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--color-border)]">
+          {/* Brand Summary */}
+          <div className="md:col-span-5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[var(--color-ink)] mb-4"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[var(--color-border)] p-0.5 shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="Pi Health"
+                  width={24}
+                  height={24}
+                  className="w-full h-full rounded-full object-contain"
+                />
+              </span>
+              <span>Pi Health</span>
             </Link>
-            <p className="text-text-secondary text-sm sm:text-base leading-relaxed">
-              Your comprehensive AI-powered health companion for tracking vitals, medications, and wellness.
+            <p className="text-[14px] leading-relaxed text-[var(--color-ink-secondary)] max-w-sm">
+              Personal health tracking for vitals, medications, lab reports, and guided wellness—with clear, AI-assisted explanations. Currently in development for Android.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold text-text mb-4 flex items-center gap-2">
-              <FileText size={18} className="text-primary" />
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5 text-sm sm:text-base">
-              {[
-                { href: '/about', label: 'About Us' },
-                { href: '/privacy', label: 'Privacy Policy' },
-                { href: '/terms', label: 'Terms of Service' },
-                { href: '/data-deletion', label: 'Data Deletion' }
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-text-secondary hover:text-primary transition-all hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+          {/* Product */}
+          <div className="md:col-span-2">
+            <h3 className="text-[13px] font-medium text-[var(--color-ink)] mb-4">
+              Product
+            </h3>
+            <ul className="space-y-2.5 text-[14px]">
+              <li>
+                <Link
+                  href="/#features"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  Capabilities
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#how-it-works"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  How it works
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#faq"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  FAQ
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Legal */}
-          <div>
-            <h4 className="font-semibold text-text mb-4 flex items-center gap-2">
-              <Shield size={18} className="text-primary" />
+          <div className="md:col-span-2">
+            <h3 className="text-[13px] font-medium text-[var(--color-ink)] mb-4">
               Legal
-            </h4>
-            <ul className="space-y-2.5 text-sm sm:text-base">
-              {[
-                { href: '/contact', label: 'Contact Us' },
-                { href: '/privacy#data-security', label: 'Data Security' }
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-text-secondary hover:text-primary transition-all hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+            </h3>
+            <ul className="space-y-2.5 text-[14px]">
+              <li>
+                <Link
+                  href="/privacy"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/data-deletion"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  Data Deletion
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privacy#data-security"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  Data Security
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Download */}
-          <div>
-            <h4 className="font-semibold text-text mb-4">Get the App</h4>
-            <p className="text-text-secondary text-sm sm:text-base mb-4 leading-relaxed">
-              Download Pi Health on Google Play Store
-            </p>
-            <a
-              href="https://play.google.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary-dark hover:scale-105 transition-all shadow-lg hover:shadow-xl text-sm sm:text-base font-medium"
-              aria-label="Download Pi Health from Google Play Store"
-            >
-              Download Now
-            </a>
+          {/* Support */}
+          <div className="md:col-span-3">
+            <h3 className="text-[13px] font-medium text-[var(--color-ink)] mb-4">
+              Support
+            </h3>
+            <ul className="space-y-2.5 text-[14px]">
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="mailto:narisnarender@gmail.com"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150 break-all"
+                >
+                  narisnarender@gmail.com
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-10 sm:mt-12 pt-8 border-t border-border">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-text-secondary">
-            <p className="text-center sm:text-left">
-              &copy; {currentYear} Pi Health. All rights reserved.
-            </p>
-            <div className="flex items-center gap-2">
-              <Mail size={16} className="text-primary" />
-              <a
-                href="mailto:narisnarender@gmail.com"
-                className="hover:text-primary transition-colors"
-              >
-                narisnarender@gmail.com
-              </a>
-            </div>
-          </div>
-          <p className="mt-4 text-xs sm:text-sm text-text-secondary text-center bg-primary/5 rounded-lg p-3 sm:p-4">
-            <Shield size={14} className="inline mr-1 text-primary" />
-            This app is not a medical device and should not replace professional medical advice.
+        {/* Quiet Legal Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-[var(--color-ink-muted)]">
+          <p>&copy; {currentYear} Pi Health. All rights reserved.</p>
+          <p className="max-w-xl sm:text-right">
+            Pi Health is not a medical device and does not replace professional medical advice.
           </p>
         </div>
       </div>
