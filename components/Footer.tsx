@@ -7,23 +7,21 @@ export default function Footer() {
   return (
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-background)]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--color-border)]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[var(--color-border)]">
           {/* Brand Summary */}
-          <div className="md:col-span-5">
+          <div className="sm:col-span-2 lg:col-span-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-[var(--color-ink)] mb-4"
+              className="inline-flex items-center gap-1.5 text-[16px] font-semibold tracking-tight text-[var(--color-ink)] mb-4"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[var(--color-border)] p-0.5 shrink-0">
-                <Image
-                  src="/logo.png"
-                  alt="Pi Health"
-                  width={24}
-                  height={24}
-                  className="w-full h-full rounded-full object-contain"
-                />
-              </span>
+              <Image
+                src="/logo.png"
+                alt="Pi Health"
+                width={44}
+                height={44}
+                className="w-11 h-11 object-contain mix-blend-multiply shrink-0"
+              />
               <span>Pi Health</span>
             </Link>
             <p className="text-[14px] leading-relaxed text-[var(--color-ink-secondary)] max-w-sm">
@@ -32,11 +30,19 @@ export default function Footer() {
           </div>
 
           {/* Product */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <h3 className="text-[13px] font-medium text-[var(--color-ink)] mb-4">
               Product
             </h3>
             <ul className="space-y-2.5 text-[14px]">
+              <li>
+                <Link
+                  href="/what-we-measure"
+                  className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150"
+                >
+                  What We Measure
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/#features"
@@ -65,7 +71,7 @@ export default function Footer() {
           </div>
 
           {/* Legal */}
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <h3 className="text-[13px] font-medium text-[var(--color-ink)] mb-4">
               Legal
             </h3>
@@ -106,7 +112,7 @@ export default function Footer() {
           </div>
 
           {/* Support */}
-          <div className="md:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-3">
             <h3 className="text-[13px] font-medium text-[var(--color-ink)] mb-4">
               Support
             </h3>

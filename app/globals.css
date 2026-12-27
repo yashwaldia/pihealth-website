@@ -65,21 +65,72 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: 4px;
 }
 
-/* Subtle architectural grid background (Interlatent-inspired restraint) */
+/* Subtle architectural grid background */
 .bg-architectural-grid {
   background-image:
-    linear-gradient(to right, rgba(22, 24, 29, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(22, 24, 29, 0.038) 1px, transparent 1px);
+    linear-gradient(to right, rgba(22, 24, 29, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 24, 29, 0.036) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .mask-radial-fade {
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 32%, transparent 100%);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly for horizontal tab/filter strips on mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gentle breathing ambient wash for hero backdrop (compositor-only) */
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(24px, -16px, 0) scale(1.06);
+    opacity: 0.62;
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle shimmer settle for preview state switches */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,10 @@
 'use client';
 
-import { ArrowUpRight, Plus, Minus } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ORGANIC_EASE } from '@/components/MotionPrimitives';
 
 const helpCategories = [
   {
@@ -74,7 +76,7 @@ const faqs = [
   {
     question: 'Which platforms does pi-health support?',
     answer:
-      'Currently, pi-health is available for Android devices via Google Play Store. iOS support is planned for future releases.',
+      'Pi Health is currently in development and will be available on Android soon. iOS support is planned for future releases.',
   },
 ];
 
@@ -126,16 +128,16 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-8 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl divide-y divide-[var(--color-border)]">
-            <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div>
+            <div className="p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6">
+              <div className="min-w-0">
                 <p className="text-[13px] text-[var(--color-ink-muted)] mb-1">Email Support</p>
-                <p className="text-[18px] font-semibold text-[var(--color-ink)] break-all">
+                <p className="text-[17px] sm:text-[18px] font-semibold text-[var(--color-ink)] break-all">
                   narisnarender@gmail.com
                 </p>
               </div>
               <a
                 href="mailto:narisnarender@gmail.com"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-[var(--color-ink)] rounded-lg hover:bg-[#23262A] transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 text-[14px] font-medium text-white bg-[var(--color-ink)] rounded-lg hover:bg-[#23262A] transition-colors duration-150 whitespace-nowrap shrink-0"
               >
                 <span>Send Email</span>
                 <ArrowUpRight className="w-4 h-4 opacity-80" aria-hidden="true" />
@@ -203,32 +205,44 @@ export default function ContactPage() {
                     <span className="text-[15px] sm:text-[16px] font-medium text-[var(--color-ink)] group-hover:text-[var(--color-primary)] transition-colors duration-150">
                       {faq.question}
                     </span>
-                    <span className="shrink-0 text-[var(--color-ink-muted)] group-hover:text-[var(--color-ink)]">
-                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div
-                      id={`contact-faq-${index}`}
-                      role="region"
-                      className="pb-5 pr-8 text-[14px] sm:text-[15px] leading-[1.65] text-[var(--color-ink-secondary)]"
+                    <motion.span
+                      animate={{ rotate: isOpen ? 45 : 0 }}
+                      transition={{ duration: 0.22, ease: ORGANIC_EASE }}
+                      className="shrink-0 text-[var(--color-ink-muted)] group-hover:text-[var(--color-ink)]"
                     >
-                      {faq.answer}
-                      {faq.link && (
-                        <span>
-                          {' '}
-                          {faq.link.prefix}
-                          <Link
-                            href={faq.link.href}
-                            className="text-[var(--color-ink)] underline underline-offset-4 decoration-[var(--color-border-strong)] hover:decoration-[var(--color-ink)] font-medium transition-colors"
-                          >
-                            {faq.link.label}
-                          </Link>
-                          {faq.link.suffix}
-                        </span>
-                      )}
-                    </div>
-                  )}
+                      <Plus className="w-4 h-4" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`contact-faq-${index}`}
+                        role="region"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: ORGANIC_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-5 pr-0 sm:pr-8 text-[14px] sm:text-[15px] leading-[1.65] text-[var(--color-ink-secondary)]">
+                          {faq.answer}
+                          {faq.link && (
+                            <span>
+                              {' '}
+                              {faq.link.prefix}
+                              <Link
+                                href={faq.link.href}
+                                className="text-[var(--color-ink)] underline underline-offset-4 decoration-[var(--color-border-strong)] hover:decoration-[var(--color-ink)] font-medium transition-colors"
+                              >
+                                {faq.link.label}
+                              </Link>
+                              {faq.link.suffix}
+                            </span>
+                          )}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}

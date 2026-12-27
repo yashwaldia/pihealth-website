@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import LegalDocNav from '@/components/LegalDocNav';
 
 const sections = [
   { id: 'agreement', label: 'Agreement to Terms' },
@@ -41,25 +42,9 @@ export default function TermsPage() {
       {/* Editorial Document Body */}
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Sticky Index */}
+          {/* Sticky Scroll-Spy Index */}
           <aside className="hidden lg:block lg:col-span-3">
-            <nav aria-label="On this page" className="sticky top-24">
-              <p className="text-[12px] font-medium text-[var(--color-ink-muted)] mb-4">
-                Contents
-              </p>
-              <ul className="space-y-2.5 text-[13px] border-l border-[var(--color-border)] pl-4">
-                {sections.map((section) => (
-                  <li key={section.id}>
-                    <a
-                      href={`#${section.id}`}
-                      className="text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors duration-150 block"
-                    >
-                      {section.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <LegalDocNav sections={sections} />
           </aside>
 
           {/* Main Prose */}
